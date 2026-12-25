@@ -1,4 +1,4 @@
-# AERON Desktop 2.0.0
+# AERON Desktop 2.0.1
 
 Official bilingual product website and public installer downloads. Application source, administrator console, private configurations and account data are not included.
 
