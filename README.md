@@ -1,5 +1,5 @@
-# JARVIS Desktop — product website
+# AERON Desktop 2.0.0
 
-Static bilingual landing page for Jarvis Desktop. This repository contains website files and demonstration screenshots only: no application source, API keys, account database, or administrator console. Public installer binaries, separately attached to Releases, require administrator approval to use the cloud features.
+Official bilingual product website and public installer downloads. Application source, administrator console, private configurations and account data are not included.
 
-Русский: Код сайта и демонстрационные скриншоты. Исходники приложения не публикуются. Для работы Jarvis необходимо подтверждение доступа администратором.
+Download Online or Offline from the website. In both editions, registration and administrator approval are required for account access and internet is needed for cloud features.
