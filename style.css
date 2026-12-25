@@ -28,3 +28,5 @@
 .download-card p{min-height:0}
 @media(min-width:1000px){.hero{padding-top:54px}.hero h1{font-size:clamp(74px,6.9vw,102px)}.hero-top{padding-bottom:34px}.product-frame{width:min(88%,900px)}}
 @media(max-width:770px){.hero h1{letter-spacing:-.052em}.install{padding-top:42px;padding-bottom:55px}.install-heading h2{font-size:clamp(40px,10vw,62px)}.install-heading{margin-bottom:20px}.download-card{padding:24px 20px}.edition-meta{margin-bottom:19px}.download-card h3{font-size:42px}.download-card p{font-size:16px}.download-card ul{margin:14px 0 17px}}
+
+@media(min-width:771px) and (max-width:1100px){.hero{padding-top:45px}.hero-top{grid-template-columns:1.12fr .88fr;align-items:center;gap:33px;padding-bottom:30px}.hero h1{font-size:clamp(59px,7.6vw,83px)}.hero-side{gap:14px}.hero-side>p:first-child{font-size:17px}.hero-ctas{gap:13px}.header nav{gap:19px}}
