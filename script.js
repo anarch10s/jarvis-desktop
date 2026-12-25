@@ -37,3 +37,8 @@ function render(ts){
 function sync(){cancelAnimationFrame(frame);if(inView&&!document.hidden)render(0)}
 new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync()}).observe(nucleus)
 document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync)
+
+const clipDialog=document.querySelector('#player'),clipVideo=clipDialog.querySelector('video')
+document.querySelector('#demo').onclick=()=>{clipDialog.showModal();clipVideo.play().catch(()=>{})}
+document.querySelector('#stopDemo').onclick=()=>{clipVideo.pause();clipDialog.close()}
+clipDialog.onclose=()=>{clipVideo.pause();clipVideo.currentTime=0}

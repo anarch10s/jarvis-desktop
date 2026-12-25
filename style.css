@@ -56,3 +56,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:680px){.logbook{grid-template-columns:1fr;gap:26px}.swatches{gap:4px 12px}.swatches button{font-size:12px}}
 
 :root{--blue:#83caff}html[data-theme=ultron]{--blue:#ff848b}
+
+.swatches #demo{color:var(--blue)}.swatches #demo:hover{border-color:currentColor}#player{padding:0;margin:auto;background:#0b1624;border:1px solid var(--line);border-radius:18px;color:var(--ink);width:min(92vw,600px);max-height:93dvh}#player::backdrop{background:#020812cc}#player>div{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0 20px;font-size:15px}#player button{font:26px system-ui;background:none;color:inherit;width:42px;height:42px;border:0;cursor:pointer}#player video{display:block;width:100%;height:auto;max-height:75dvh}
