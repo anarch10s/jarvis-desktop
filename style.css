@@ -54,3 +54,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .product-stage{margin-top:24px}
 @media(max-width:1050px){.hero-top #nucleus{display:none}}
 @media(max-width:680px){.logbook{grid-template-columns:1fr;gap:26px}.swatches{gap:4px 12px}.swatches button{font-size:12px}}
+
+:root{--blue:#83caff}html[data-theme=ultron]{--blue:#ff848b}

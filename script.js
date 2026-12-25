@@ -15,6 +15,7 @@ try{const saved=localStorage.getItem('jarvis_language');if(saved==='en'||saved==
 document.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-skin]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
  preview.src=b.dataset.skin+'.webp'
+ document.documentElement.dataset.theme=b.dataset.skin;sync()
 })
 const nucleus=$('nucleus'),ctx=nucleus.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let frame,last=0,inView=false
@@ -22,15 +23,15 @@ function render(ts){
  if(!motion.matches&&inView&&!document.hidden)frame=requestAnimationFrame(render)
  if(ts&&ts-last<40)return
  last=ts;ctx.clearRect(0,0,420,420)
- for(let k=0;k<62;k++){
-  const a=Math.PI*k/62,rad=158*Math.sin(a)
+ const red=document.documentElement.dataset.theme==='ultron',t=ts/1800
+ for(let k=0;k<40;k++){
+  const phase=k*Math.PI/20
   ctx.beginPath()
-  for(let j=0;j<=108;j++){
-   const p=j*Math.PI/54,r=rad*(1+.065*Math.sin(p*4+a*6+ts/900))
-   const x=r*Math.cos(p),y=139*Math.cos(a)+.42*r*Math.sin(p)+r*.14*Math.sin(3*p+ts/1400+a)
-   ctx.lineTo(210+x*.94+y*.34,210+y*.94-x*.34)
+  for(let j=0;j<=120;j++){
+   const a=j*Math.PI/60,r=129+20*Math.sin(a*(red?6:3)+t)+26*Math.sin(phase+a*2-t)+10*Math.cos(phase*2-4*a+t)
+   ctx.lineTo(210+r*Math.cos(a),210+r*Math.sin(a))
   }
-  ctx.strokeStyle='hsla('+(174+k*1.3)+',82%,74%,.6)';ctx.stroke()
+  ctx.strokeStyle='hsla('+(red?354:202+k*.4)+',95%,'+(58+15*Math.cos(phase))+'%,.55)';ctx.stroke()
  }
 }
 function sync(){cancelAnimationFrame(frame);if(inView&&!document.hidden)render(0)}
