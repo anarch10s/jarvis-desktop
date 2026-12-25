@@ -11,7 +11,7 @@ function setView(v){view=v;const data=views[v];$('visualImage').src=data.image;$
 function setLanguage(l){lang=l;document.documentElement.lang=l;for(const e of els)e.textContent=l==='en'?e.dataset.en:russian.get(e);$('lang').textContent=l==='ru'?'EN':'RU';$('lang').setAttribute('aria-label',l==='ru'?'Switch to English':'Переключить на русский');document.title=l==='ru'?'JARVIS Desktop — голос, действие, контроль':'JARVIS Desktop — voice, action, control';try{localStorage.setItem('jarvis_language',l)}catch{};setView(view)}
 $('lang').addEventListener('click',()=>setLanguage(lang==='ru'?'en':'ru'));
 document.querySelectorAll('[data-view]').forEach(b=>{b.addEventListener('click',()=>setView(b.dataset.view));b.addEventListener('keydown',e=>{const keys=Object.keys(views);if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const k=keys.indexOf(view);const i=e.key==='Home'?0:e.key==='End'?keys.length-1:(k+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+keys.length)%keys.length;setView(keys[i]);$('tab-'+keys[i]).focus()})});
-const releaseBase='https://github.com/anarch10s/jarvis-desktop/releases/download/v1.1.0/';
-document.querySelectorAll('[data-edition]').forEach(el=>{el.href=releaseBase+'Jarvis-Setup-1.1.0-'+el.dataset.edition+'.exe'});
+const releaseBase='https://github.com/anarch10s/jarvis-desktop/releases/download/v1.1.1/';
+document.querySelectorAll('[data-edition]').forEach(el=>{el.href=releaseBase+'Jarvis-Setup-1.1.1-'+el.dataset.edition+'.exe'});
 try{const saved=localStorage.getItem('jarvis_language');if(saved==='en'||saved==='ru')lang=saved}catch{}
 setLanguage(lang);
